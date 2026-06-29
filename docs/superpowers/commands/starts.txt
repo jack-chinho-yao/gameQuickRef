@@ -1,0 +1,3 @@
+  npm install antd i18next react-i18next i18next-browser-languagedetector
+  npm install -D vitest @vitest/coverage-v8 jsdom @testing-library/react @testing-library/jest-dom @testing-library/user-event
+ nvm alias default 22
