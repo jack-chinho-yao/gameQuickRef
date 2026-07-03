@@ -78,3 +78,33 @@ with a TDD type-test in `src/framework/types.test.ts`.
   logic files, npm test is. Green `npm test` alone ≠ correct.
 
 **Task 2 complete:** `typecheck` clean + `npm test` 1 passed, committed.
+
+---
+
+## Task 3 — Search logic (`searchRows`)
+
+**2026-06-30**
+
+First real (behavior) function: `searchRows(rows, query)` — case-insensitive
+substring match against both `name.en` and `name['zh-TW']`; empty/whitespace
+query returns all rows.
+
+### Lessons learned
+
+- **Behavior test = `npm test` really can fail now.** Unlike the type test,
+  `search.test.ts` uses `import { searchRows }` (a real runtime value), so a
+  missing `./search` genuinely broke both `npm test` and `typecheck`. This is
+  the "see it fail first" step working as intended.
+- **Error cascades from one root cause.** Missing `search.ts` produced 3 type
+  errors (module-not-found + two `implicitly 'any'` on `.map((r) => …)`).
+  Creating the file fixed all three — `r` became `Row` once the return type
+  was known. Don't chase downstream errors; fix the root.
+- **Semicolons optional (ASI).** Project style is no-semicolon; JS auto-inserts
+  them. Be consistent; ESLint enforces it. Rare gotcha: a line starting with
+  `(`/`[` needs a leading `;`.
+- **`typecheck` is whole-project only.** No per-file filter (types are
+  interconnected). `-- search` filtering is a Vitest-only feature.
+- **`.ts` extension in imports** was accepted by this tsconfig (typecheck clean),
+  so `from '../types.ts'` works here — though `from '../types'` is the norm.
+
+**Task 3 complete:** 4 tests pass + typecheck clean, committed.

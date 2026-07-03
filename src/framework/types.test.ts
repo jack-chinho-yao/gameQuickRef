@@ -1,5 +1,5 @@
-import { describe, it, expectTypeOf } from 'vitest'
-import type { GameConfig, ColumnDef, Row, Lang } from './types'
+import {describe, it, expectTypeOf} from 'vitest'
+import type {GameConfig, ColumnDef, Row, Lang} from './types'
 
 describe('framework types', () => {
     it('models a valid game config', () => {
@@ -10,7 +10,7 @@ describe('framework types', () => {
             name: {en: 'G', 'zh-TW': 'G'},
             datasets: [{id: 'd', labelKey: 'd', columns: [col], rows: [row]}],
         }
-    expectTypeOf(cfg.id).toEqualTypeOf<string>()
-    expectTypeOf<Lang>().toEqualTypeOf<'en' | 'zh-TW'>()
+        expectTypeOf(cfg.id).toEqualTypeOf<string>()
+        expectTypeOf<Lang>().toEqualTypeOf<'en' | 'zh-TW'>()
     })
 })
